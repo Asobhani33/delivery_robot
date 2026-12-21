@@ -11,6 +11,19 @@ def make_pose(nav, x, y):
     pose.pose.orientation.w = 1.0
     return pose
 
+
+def to_xy(text):
+    parts= text.split()
+    if len(parts) != 2 :
+        return None
+    try:
+        x = float(parts[0])
+        y = float(parts[1])
+    except ValueError:
+        return None
+    return (x, y)
+
+
 ROOMS = {
     "room 1":(-2.02, -1.54),
     "room 2": (0.42, 2.24),
@@ -18,24 +31,33 @@ ROOMS = {
     "home" : (0.0, 0.0)
 }
 
-
 rclpy.init()
 nav =BasicNavigator()
 nav.waitUntilNav2Active()
+
 
 order = input("which room? ")
 names= [n.strip() for n in order.split(",")]
 
 stops = []
+points= []
 for n in names:
-    if n in ROOMS:
+    xy = to_xy(n)
+    if xy is not None:
         stops.append(n)
+        points.append(xy)
+    elif n in ROOMS:
+        stops.append(n)
+        points.append(ROOMS[n])
     else:
-        print("we dont have  this rooms:", n)
+        print("we dont have this rooms:", n)
 stops.append("home")
+points.append(ROOMS["home"])
 print(stops)
 
-route = [make_pose(nav, *ROOMS[n]) for n in stops]
+route = [make_pose(nav, *p) for p in points]
+
+
 nav.followWaypoints(route)
 
 while not nav.isTaskComplete():
@@ -50,14 +72,4 @@ else:
     print("\nI faced with problem:" , result)
 
 rclpy.shutdown()
-
-
-
-
-
-
-
-
-
-
 
