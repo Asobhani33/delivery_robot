@@ -1,3 +1,4 @@
+import yaml
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
@@ -24,12 +25,8 @@ def to_xy(text):
     return (x, y)
 
 
-ROOMS = {
-    "room 1":(-2.02, -1.54),
-    "room 2": (0.42, 2.24),
-    "room 3": (1.51, 0.01),
-    "home" : (0.0, 0.0)
-}
+with open("/home/ali/delivery_robot/rooms.yaml") as f:
+	ROOMS = yaml.safe_load(f)
 
 rclpy.init()
 nav =BasicNavigator()
