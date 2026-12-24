@@ -1,3 +1,4 @@
+import math
 import os
 from ament_index_python.packages import get_package_share_directory
 import yaml
@@ -5,13 +6,15 @@ import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
-def make_pose(nav, x, y):
+def make_pose(nav, x, y, deg=0.0):
     pose = PoseStamped()
     pose.header.frame_id = "map"
     pose.header.stamp =nav.get_clock().now().to_msg()
     pose.pose.position.x = x
     pose.pose.position.y = y
-    pose.pose.orientation.w = 1.0
+    half = math.radians(deg) / 2
+    pose.pose.orientation.z = math.sin(half)
+    pose.pose.orientation.w = math.cos(half)
     return pose
 
 
@@ -73,11 +76,19 @@ def main():
             if fb:
                 print(" robot is going to :",stops[fb.current_waypoint].ljust(20), end ="\r")
 
+
         result = nav.getResult()
-        if result == TaskResult.SUCCEEDED:
+        answer = nav.result_future.result().result
+        missed = [stops[m.index] for m in answer.missed_waypoints]
+
+        if missed:
+            print("\nCould not reach:", missed)
+        elif result == TaskResult.SUCCEEDED:
             print("\nDelivery done! ")
         else:
             print("\nI faced with problem:" , result)
+
+
 
     rclpy.shutdown()
 
