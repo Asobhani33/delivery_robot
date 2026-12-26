@@ -4,6 +4,7 @@ from ament_index_python.packages import get_package_share_directory
 import yaml
 import rclpy
 from geometry_msgs.msg import PoseStamped
+from std_msgs.msg import String
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 def make_pose(nav, x, y, deg=0.0):
@@ -36,12 +37,31 @@ def main():
 
     rclpy.init()
     nav =BasicNavigator()
+
+    orders =[]
+    def on_order(msg):
+        orders.append(msg.data)
+        print("\nNew Order: ", msg.data)
+
+    nav.create_subscription(String, "/delivery_orders", on_order, 10)
+
+
+
     nav.waitUntilNav2Active()
 
+
+    print("Waiting for orders...")
+
     while True:
-        order = input("which room? ")
+        rclpy.spin_once(nav, timeout_sec=0.5)
+        if not orders:
+            continue
+
+
+        order = orders.pop(0)
         if order.strip() == "exit":
-            break 
+            break
+ 
 
         names= [n.strip() for n in order.split(",")]
 
