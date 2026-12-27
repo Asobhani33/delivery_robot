@@ -22,7 +22,11 @@ setup(
             'pytest',
         ],
     },
+
     entry_points={
-        'console_scripts': ['delivery_order = delivery_robot.delivery_order:main',],
+        'console_scripts': [
+            'delivery_order = delivery_robot.delivery_order:main',
+            'phone_page = delivery_robot.phone_page:main',
+        ],
     },
 )
