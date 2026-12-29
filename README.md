@@ -2,7 +2,7 @@
 
 A small indoor robot that delivers things to rooms. You press a room button on your phone, and the robot drives there by itself and comes back home.
 
-I am learning programming and robotics from scratch, and this is my learning project. It started in a simulator in December 2026 and is now moving to a real robot.
+The project started in a simulator in December 2026 and is now moving to a real robot.
 
 **What is different here:** I used the open-source [linorobot2](https://github.com/linorobot/linorobot2) project as a guide and as the base for the simulator, the navigation setup and the board firmware. linorobot2 is a general robot base that can map a place and drive around it. This project has its own goal, delivery, and adds what that needs: named rooms, orders with several stops, a queue for new orders, a report of missed stops, and a phone page.
 
