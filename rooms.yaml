@@ -1,3 +1,7 @@
+# Address book of the robot: name: [x, y, heading]
+# x and y are meters on the map (maps/clean_map2.yaml).
+# heading is in degrees and optional: 0 = +x, 90 = +y, 180 = -x, -90 = -y.
+# "home" must exist: the robot goes there after every order.
 room 1: [-2.02, -1.54, 90]
 room 2: [0.42, 2.24, 180]
 room 3: [1.51, 0.01, -90]

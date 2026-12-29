@@ -3,7 +3,7 @@
 <package format="3">
   <name>delivery_robot</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Indoor delivery robot: drives to rooms with Nav2, orders come from a ROS topic or a phone page</description>
   <maintainer email="115081327+Asobhani33@users.noreply.github.com">ali</maintainer>
   <license>TODO: License declaration</license>
 
